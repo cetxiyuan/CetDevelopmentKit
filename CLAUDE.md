@@ -158,15 +158,16 @@ CetDevelopmentKit 是一个基于 Qt 5.15.2 (MinGW 32-bit) 的 Windows 桌面开
 
 ### 审核冻结表（= "最终版"的可证判据）
 
-> 注：`CDK@...` = CetDevelopmentKit 仓库 HEAD；`CTD@...` = CetToolDLLs 仓库 HEAD。
+> 注：**锚点 = 该行源码树的「最后改动 commit」**（`CDK@` = `CetDevelopmentKit/` + `-Setup/`；`CTD@` = CetToolDLLs 相关源码）——**doc-only 提交不会改变它**，可直接比对。
+> 复核判据：锚点未变 **且** 文档未改 → 该行无需重审。
 
-| 文档 | 已核对的源码 | 核对日期 | 源码 git hash |
-|------|--------------|----------|---------------|
+| 文档 | 已核对的源码 | 核对日期 | 源码锚点（最后改动 commit） |
+|------|--------------|----------|------------------------------|
 | `docs/CetDevelopmentKit_架构设计.md` | version.h · mainwindow.cpp · cettoolplugincontext.cpp · cettooldlls_hashes.h · interfaces/*.h | 2026-11-27 | CDK@cebdea2 · CTD@cd34e9d |
-| `docs/CetDevelopmentKit_API参考.md` | version.h · interfaces/*.h · modules/**/*.cpp | 2026-11-27 | CDK@cebdea2 · CTD@cd34e9d |
-| `docs/CetDevelopmentKit_维护者指南.md` | version.h · *.pro/*.pri · CetDevelopmentKit.iss | 2026-11-27 | CDK@cebdea2 · CTD@cd34e9d |
-| `docs/CetDevelopmentKit_构建与运行指南.md` | *.pro/*.pri · CetDevelopmentKit.iss | 2026-11-27 | CDK@cebdea2 · CTD@cd34e9d |
-| `README.md` · `CLAUDE.md` | version.h · CetDevelopmentKit.iss | 2026-11-27 | CDK@cebdea2 · CTD@cd34e9d |
+| `docs/CetDevelopmentKit_API参考.md` | version.h · interfaces/*.h · modules/**/*.cpp | 2026-11-27 | CDK@cebdea2 |
+| `docs/CetDevelopmentKit_维护者指南.md` | version.h · *.pro/*.pri · CetDevelopmentKit.iss | 2026-11-27 | CDK@cebdea2 |
+| `docs/CetDevelopmentKit_构建与运行指南.md` | *.pro/*.pri · CetDevelopmentKit.iss | 2026-11-27 | CDK@cebdea2 |
+| `README.md` · `CLAUDE.md` | version.h · CetDevelopmentKit.iss | 2026-11-27 | CDK@cebdea2 |
 
 **"最终版"定义**：① `python docs/doc_check.py` → `✅ 通过`（机器层全清）；② 冻结表每一行的"文档"与"已核对源码"自核对日期起 **git 未改动** → **该行无需重审**。
 
