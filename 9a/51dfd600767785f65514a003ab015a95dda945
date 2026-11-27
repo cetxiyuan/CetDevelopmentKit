@@ -1,0 +1,70 @@
+docs/html/CetDevelopmentKit_架构设计.html
+  s_dea7de65e2ac7f::t_a2f7912625fd0d 313,792,798-810,818,830-831,835-836,840-841,845,859-860,863-864
+docs/CetDevelopmentKit_维护者指南.md
+  s_dea7de65e2ac7f::t_8c604304f6c44d 291
+  s_dea7de65e2ac7f::t_cfd1f6046b7f4e 280,282
+  s_dea7de65e2ac7f::t_5a5414b28ce930 297
+  s_dea7de65e2ac7f::t_7b5a6624712ce8 333-334
+CHANGELOG.md
+  s_dea7de65e2ac7f::t_5779961592b622 7-34
+docs/CetDevelopmentKit_构建与运行指南.md
+  s_dea7de65e2ac7f::t_3bda8bd22fe656 244
+CLAUDE.md
+  s_dea7de65e2ac7f::t_25b3fea1df5895 40
+  s_dea7de65e2ac7f::t_119ca7e3ec3be8 67
+  s_dea7de65e2ac7f::t_33d5c3b90f6327 127-129,131-135,137,139,141,181-186,188-192,196,198,207-213,215-216
+  s_dea7de65e2ac7f::t_4fb66f193fae52 161-162,165-169
+  s_dea7de65e2ac7f::t_3d4340741d76b6 7
+  s_dea7de65e2ac7f::t_b9b7431b1d4b32 130,136,138,140,142-160,163-164,170-180,187,193-195,197,199-206,214
+docs/doc_check.py
+  s_dea7de65e2ac7f::t_6ce01f45342a5c 55-56
+  s_dea7de65e2ac7f::t_d86a081fa5d975 351,354
+  s_dea7de65e2ac7f::t_face57eb4ed3ac 425
+  s_dea7de65e2ac7f::t_ddc634495fb0e8 427
+  s_dea7de65e2ac7f::t_9a29e9b33cd04e 359-361,369-374,376-377,379-385
+  s_dea7de65e2ac7f::t_368de06cc9805c 191,194,197-205
+  s_dea7de65e2ac7f::t_7f1ddeb097221c 151-152,157-158,160,163,170-171,173
+  s_dea7de65e2ac7f::t_7a6e2ef2a671e9 1-54,57-150,153-156,159,161-162,164-169,172,174-190,192-193,195-196,206-273,276-295,305-350,352-353,355-358,386-424,426,428-453
+  s_dea7de65e2ac7f::t_32a5136c53fd0b 296-304
+  s_dea7de65e2ac7f::t_fb8c8f64aa0724 362-368,375,378
+  s_dea7de65e2ac7f::t_e183060407c67a 274-275
+docs/html/CetDevelopmentKit_维护者指南.html
+  s_dea7de65e2ac7f::t_a2f7912625fd0d 627,629,635,639,667-668
+docs/CetDevelopmentKit_API参考.md
+  s_dea7de65e2ac7f::t_e00f24082bab3c 49,54-55
+  s_dea7de65e2ac7f::t_01a30ff2d58974 5
+  s_dea7de65e2ac7f::t_857cb5fd9ab970 185
+  s_dea7de65e2ac7f::t_1e0f8e35889e8a 192
+  s_dea7de65e2ac7f::t_4675fd2adf30d0 12,14-17
+  s_dea7de65e2ac7f::t_05abcad538ee7e 195
+  s_dea7de65e2ac7f::t_91c1c912f3bbdd 41
+  s_dea7de65e2ac7f::t_e07fe80cfe5ca0 24
+  s_dea7de65e2ac7f::t_cb8aa9d4dd62b5 438
+docs/CetDevelopmentKit_架构设计.md
+  s_dea7de65e2ac7f::t_5e6469530af43c 368,372-374,376,381-382
+  s_dea7de65e2ac7f::t_57a65b43143cfa 8
+  s_dea7de65e2ac7f::t_2e75333d69aaab 337
+  s_dea7de65e2ac7f::t_66602f24ad1134 345,349-357
+README.md
+  s_dea7de65e2ac7f::t_36c9c496ab7e24 1
+docs/html/CetDevelopmentKit_API参考.html
+  s_dea7de65e2ac7f::t_a2f7912625fd0d 299,317,327,332-333,337-338,343,364,418,439,453-454,457-458,615,621,624,1022
+docs/html/CetDevelopmentKit_构建与运行指南.html
+  s_dea7de65e2ac7f::t_a2f7912625fd0d 518
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9a51dfd600767785f65514a003ab015a95dda945",
+  "prompts": {},
+  "sessions": {
+    "s_dea7de65e2ac7f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16b87c17-ab0e-465b-8de5-5feb8497434f",
+        "model": "deepseek-v4-1-flash-260910"
+      },
+      "human_author": "cetxiyuan <zhengjianyu@yaxon.com>"
+    }
+  }
+}
