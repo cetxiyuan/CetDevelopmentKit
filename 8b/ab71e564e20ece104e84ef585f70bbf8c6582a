@@ -1,0 +1,19 @@
+CLAUDE.md
+  s_dea7de65e2ac7f::t_0f00ff1da44f95 161-162,164-165,167-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8bab71e564e20ece104e84ef585f70bbf8c6582a",
+  "prompts": {},
+  "sessions": {
+    "s_dea7de65e2ac7f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16b87c17-ab0e-465b-8de5-5feb8497434f",
+        "model": "deepseek-v4-1-flash-260910"
+      },
+      "human_author": "cetxiyuan <zhengjianyu@yaxon.com>"
+    }
+  }
+}
