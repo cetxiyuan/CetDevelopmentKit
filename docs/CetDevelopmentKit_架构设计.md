@@ -5,7 +5,7 @@
 | 项目 | 说明 |
 |---|---|
 | 软件名称 | CetDevelopmentKit（Cet 开发集成工具包） |
-| 当前版本 | V2.6.0.8281 |
+| 当前版本 | V2.7.0 |
 | 技术栈 | Qt 5.15.2 / C++11 / MinGW 32-bit / Windows |
 | 作者 | CetXiyuan（笔名） |
 | 官网 | https://www.cetxiyuan.com/ |
@@ -334,7 +334,7 @@ startCommand() → 执行 adb shell（启动交互式 Shell）
 
 ### 5.4 授权激活系统
 
-激活以 `PRODUCT_NAME`（= `APP_NAME` + 主版本号 + 次版本号 + `"0"`，如 `CetDevelopmentKit260`）作为产品唯一标识，绑定设备固钥（`solidKey()`）。
+激活以 `PRODUCT_NAME`（= `APP_NAME` + 主版本号 + 次版本号 + `"0"`，如 `CetDevelopmentKit270`）作为产品唯一标识，绑定设备固钥（`solidKey()`）。
 
 **V2.5.0 许可 3.0 新特性**：
 - **Ed25519 签名验证**：许可文件采用 Ed25519 算法签名，公钥内嵌于 `CetLicensePlugin.dll`
@@ -342,16 +342,19 @@ startCommand() → 执行 adb shell（启动交互式 Shell）
 - **临时授权**：支持临时授权模式
 - **停用/拒绝状态**：授权被停用或拒绝时进入拒绝状态，界面显示到期信息
 
-**自动激活时序**（由 `CetToolPluginContext::initFeatures()` 实现）：
+**自动激活时序**（宿主 `CetToolPluginContext::initFeatures()` + 插件 `CetLicensePlugin`）：
 
 ```
 程序启动
-    └─ 30秒后 → 首次自动激活（QTimer::singleShot(30 * 1000)）
-         ├─ 激活成功：主界面启用，标题栏恢复版本标题
-         ├─ 激活失败：主界面禁用，标题栏/状态栏显示到期信息和固钥
-         └─ 每次激活尝试后都会重新排程下一次（取消也继续重试）
-              └─ 间隔从 10 分钟起指数递增：10→20→40→80→… 分钟
-                    └─ 超过 24 小时则重置回 10 分钟
+    ├─ 3 秒后 → 试用提醒检查（QTimer::singleShot(3000)，读 Configs/ProductWizard.ini，Type==2 才检查）
+    ├─ 5 秒后 → 宿主执行一次本地许可检查（QTimer::singleShot(5000) → licenseInterface->activate()）
+    │        ├─ 激活成功：主界面启用，标题栏恢复版本标题
+    │        └─ 激活失败：主界面禁用，标题栏/状态栏显示到期信息和固钥
+    └─ 此后激活状态完全由插件信号（authorizationChanged）驱动：
+         插件远程授权轮询（startAuthPolling / scheduleNextAuthPoll）
+             ├─ 首轮：启动后 5~15 秒随机（genRandomMs(5,15)，错峰防多设备同时上电）
+             ├─ 之后：每 10~15 分钟随机（genRandomMs(600,900)，非同时间隔、非指数退避）
+             └─ 授权被拒绝（Denied）为终态，停止轮询
 
 用户手动激活：菜单栏 → [许可] → [激活]（弹出激活窗口）
 ```
@@ -362,21 +365,21 @@ startCommand() → 执行 adb shell（启动交互式 Shell）
 
 ## 六、版本号系统
 
-版本号在 `version.h` 中集中管理，两种模式（当前为补丁版，`IS_RELEASE_VERSION=0`）：
+版本号在 `version.h` 中集中管理，两种模式（当前为正式版，`IS_RELEASE_VERSION=1`）：
 
 | 宏 | 正式版（IS_RELEASE_VERSION=1） | 补丁版（IS_RELEASE_VERSION=0） |
 |---|---|---|
-| `APP_VERSION` | `2.6.0` | `2.6.0.8281` |
-| `TIP_VERSION` | `(CXYQK5152.CDPK260.G832)` | `(CXYQK5152.CDPK260.G832) Patch-8281` |
-| `PRODUCT_NAME` | `CetDevelopmentKit260` | `CetDevelopmentKit260` |
+| `APP_VERSION` | `2.7.0` | `2.7.0.8281` |
+| `TIP_VERSION` | `(CXYQK5152.CDPK270.GA32)` | `(CXYQK5152.CDPK270.GA32) Patch-8281` |
+| `PRODUCT_NAME` | `CetDevelopmentKit270` | `CetDevelopmentKit270` |
 
-**版本编码说明**（以当前 `RELEASE_DATE` = `CXYQK5152.CDPK260.G832` 为例）：
+**版本编码说明**（以当前 `RELEASE_DATE` = `(CXYQK5152.CDPK270.GA32)` 为例）：
 
 | 段 | 含义 |
 |---|---|
 | `CXYQK5152` | CetXiyuan Qt Kernel 5.15.2（Qt 版本） |
-| `CDPK260` | CetDevelopmentKit 第 260 次构建 |
-| `G832` | G=2026年（A=2020年起字母顺延），8=8月，32−8(月)=24 即 24 日 |
+| `CDPK270` | CetDevelopmentKit 第 270 次构建 |
+| `GA32` | G=2026年（A=2020年起字母顺延），A=10月，32−10(月)=22 即 22 日 |
 
 ---
 

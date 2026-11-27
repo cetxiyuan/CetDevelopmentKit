@@ -310,7 +310,7 @@ body {
 </tr>
 <tr>
 <td>当前版本</td>
-<td>V2.6.0.8281</td>
+<td>V2.7.0</td>
 </tr>
 <tr>
 <td>技术栈</td>
@@ -789,22 +789,25 @@ body {
 <li>未列入上述校验名单的插件不做校验</li>
 </ol>
 <h3>5.4 授权激活系统</h3>
-<p>激活以 <code>PRODUCT_NAME</code>（= <code>APP_NAME</code> + 主版本号 + 次版本号 + <code>"0"</code>，如 <code>CetDevelopmentKit260</code>）作为产品唯一标识，绑定设备固钥（<code>solidKey()</code>）。</p>
+<p>激活以 <code>PRODUCT_NAME</code>（= <code>APP_NAME</code> + 主版本号 + 次版本号 + <code>"0"</code>，如 <code>CetDevelopmentKit270</code>）作为产品唯一标识，绑定设备固钥（<code>solidKey()</code>）。</p>
 <p><strong>V2.5.0 许可 3.0 新特性</strong>：
 - <strong>Ed25519 签名验证</strong>：许可文件采用 Ed25519 算法签名，公钥内嵌于 <code>CetLicensePlugin.dll</code>
 - <strong>SHA256 校验</strong>：插件自身支持 SHA256 完整性校验
 - <strong>临时授权</strong>：支持临时授权模式
 - <strong>停用/拒绝状态</strong>：授权被停用或拒绝时进入拒绝状态，界面显示到期信息</p>
-<p><strong>自动激活时序</strong>（由 <code>CetToolPluginContext::initFeatures()</code> 实现）：</p>
-<div class="code-block-wrapper"><button class="code-copy-btn" onclick="copyCode(this)" title="复制代码">📋 复制</button><div class="codehilite"><pre><span></span><code>程序启动
-    └─ 30秒后 → 首次自动激活（QTimer::singleShot(30 * 1000)）
-         ├─ 激活成功：主界面启用，标题栏恢复版本标题
-         ├─ 激活失败：主界面禁用，标题栏/状态栏显示到期信息和固钥
-         └─ 每次激活尝试后都会重新排程下一次（取消也继续重试）
-              └─ 间隔从 10 分钟起指数递增：10→20→40→80→… 分钟
-                    └─ 超过 24 小时则重置回 10 分钟
+<p><strong>自动激活时序</strong>（宿主 <code>CetToolPluginContext::initFeatures()</code> + 插件 <code>CetLicensePlugin</code>）：</p>
+<div class="code-block-wrapper"><button class="code-copy-btn" onclick="copyCode(this)" title="复制代码">📋 复制</button><div class="codehilite"><pre><span></span><code><span class="err">程序启动</span>
+<span class="w">    </span><span class="err">├─</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="err">秒后</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="err">试用提醒检查（</span><span class="n">QTimer</span><span class="o">::</span><span class="n">singleShot</span><span class="p">(</span><span class="mi">3000</span><span class="p">)</span><span class="err">，读</span><span class="w"> </span><span class="n">Configs</span><span class="o">/</span><span class="n">ProductWizard</span><span class="p">.</span><span class="n">ini</span><span class="err">，</span><span class="kr">Type</span><span class="o">==</span><span class="mi">2</span><span class="w"> </span><span class="err">才检查）</span>
+<span class="w">    </span><span class="err">├─</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="err">秒后</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="err">宿主执行一次本地许可检查（</span><span class="n">QTimer</span><span class="o">::</span><span class="n">singleShot</span><span class="p">(</span><span class="mi">5000</span><span class="p">)</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">licenseInterface</span><span class="o">-&gt;</span><span class="n">activate</span><span class="p">()</span><span class="err">）</span>
+<span class="w">    </span><span class="err">│</span><span class="w">        </span><span class="err">├─</span><span class="w"> </span><span class="err">激活成功：主界面启用，标题栏恢复版本标题</span>
+<span class="w">    </span><span class="err">│</span><span class="w">        </span><span class="err">└─</span><span class="w"> </span><span class="err">激活失败：主界面禁用，标题栏</span><span class="o">/</span><span class="err">状态栏显示到期信息和固钥</span>
+<span class="w">    </span><span class="err">└─</span><span class="w"> </span><span class="err">此后激活状态完全由插件信号（</span><span class="n">authorizationChanged</span><span class="err">）驱动：</span>
+<span class="w">         </span><span class="err">插件远程授权轮询（</span><span class="n">startAuthPolling</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">scheduleNextAuthPoll</span><span class="err">）</span>
+<span class="w">             </span><span class="err">├─</span><span class="w"> </span><span class="err">首轮：启动后</span><span class="w"> </span><span class="mi">5</span><span class="o">~</span><span class="mi">15</span><span class="w"> </span><span class="err">秒随机（</span><span class="n">genRandomMs</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">15</span><span class="p">)</span><span class="err">，错峰防多设备同时上电）</span>
+<span class="w">             </span><span class="err">├─</span><span class="w"> </span><span class="err">之后：每</span><span class="w"> </span><span class="mi">10</span><span class="o">~</span><span class="mi">15</span><span class="w"> </span><span class="err">分钟随机（</span><span class="n">genRandomMs</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span><span class="mi">900</span><span class="p">)</span><span class="err">，非同时间隔、非指数退避）</span>
+<span class="w">             </span><span class="err">└─</span><span class="w"> </span><span class="err">授权被拒绝（</span><span class="n">Denied</span><span class="err">）为终态，停止轮询</span>
 
-用户手动激活：菜单栏 → [许可] → [激活]（弹出激活窗口）
+<span class="err">用户手动激活：菜单栏</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="p">[</span><span class="err">许可</span><span class="p">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="p">[</span><span class="err">激活</span><span class="p">]</span><span class="err">（弹出激活窗口）</span>
 </code></pre></div></div>
 
 <blockquote>
@@ -812,7 +815,7 @@ body {
 </blockquote>
 <hr />
 <h2>六、版本号系统</h2>
-<p>版本号在 <code>version.h</code> 中集中管理，两种模式（当前为补丁版，<code>IS_RELEASE_VERSION=0</code>）：</p>
+<p>版本号在 <code>version.h</code> 中集中管理，两种模式（当前为正式版，<code>IS_RELEASE_VERSION=1</code>）：</p>
 <table>
 <thead>
 <tr>
@@ -824,22 +827,22 @@ body {
 <tbody>
 <tr>
 <td><code>APP_VERSION</code></td>
-<td><code>2.6.0</code></td>
-<td><code>2.6.0.8281</code></td>
+<td><code>2.7.0</code></td>
+<td><code>2.7.0.8281</code></td>
 </tr>
 <tr>
 <td><code>TIP_VERSION</code></td>
-<td><code>(CXYQK5152.CDPK260.G832)</code></td>
-<td><code>(CXYQK5152.CDPK260.G832) Patch-8281</code></td>
+<td><code>(CXYQK5152.CDPK270.GA32)</code></td>
+<td><code>(CXYQK5152.CDPK270.GA32) Patch-8281</code></td>
 </tr>
 <tr>
 <td><code>PRODUCT_NAME</code></td>
-<td><code>CetDevelopmentKit260</code></td>
-<td><code>CetDevelopmentKit260</code></td>
+<td><code>CetDevelopmentKit270</code></td>
+<td><code>CetDevelopmentKit270</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>版本编码说明</strong>（以当前 <code>RELEASE_DATE</code> = <code>CXYQK5152.CDPK260.G832</code> 为例）：</p>
+<p><strong>版本编码说明</strong>（以当前 <code>RELEASE_DATE</code> = <code>(CXYQK5152.CDPK270.GA32)</code> 为例）：</p>
 <table>
 <thead>
 <tr>
@@ -853,12 +856,12 @@ body {
 <td>CetXiyuan Qt Kernel 5.15.2（Qt 版本）</td>
 </tr>
 <tr>
-<td><code>CDPK260</code></td>
-<td>CetDevelopmentKit 第 260 次构建</td>
+<td><code>CDPK270</code></td>
+<td>CetDevelopmentKit 第 270 次构建</td>
 </tr>
 <tr>
-<td><code>G832</code></td>
-<td>G=2026年（A=2020年起字母顺延），8=8月，32−8(月)=24 即 24 日</td>
+<td><code>GA32</code></td>
+<td>G=2026年（A=2020年起字母顺延），A=10月，32−10(月)=22 即 22 日</td>
 </tr>
 </tbody>
 </table>

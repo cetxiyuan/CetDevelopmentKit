@@ -241,7 +241,7 @@ windeployqt --release CetDevelopmentKit.exe
 安装包输出到：
 
 ```
-CetDevelopmentKit-Setup/Output/CetDevelopmentKit-Setup-Release-V2.6.0.exe
+CetDevelopmentKit-Setup/Output/CetDevelopmentKit-Setup-Release-V2.7.0.exe
 ```
 
 ### 3. 安装包配置说明

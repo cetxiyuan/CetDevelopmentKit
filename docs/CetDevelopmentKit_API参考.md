@@ -2,26 +2,26 @@
 
 ## 一、版本信息
 
-**当前版本**: V2.6.0.8281
+**当前版本**: V2.7.0
 
 ### 版本号
 
 | 宏 | 值 | 说明 |
 |----|-----|------|
 | `VER_MAJOR` | 2 | 主版本号 |
-| `VER_MINOR` | 6 | 次版本号 |
+| `VER_MINOR` | 7 | 次版本号 |
 | `VER_MICRO` | 0 | 小版本号 |
-| `IS_RELEASE_VERSION` | 0 | 是否为正式版（1=正式版，0=补丁版） |
-| `APP_VERSION` | `"2.6.0.8281"` | 应用版本字符串（补丁版） |
-| `TIP_VERSION` | `"(CXYQK5152.CDPK260.G832) Patch-8281"` | 版本提示字符串（补丁版） |
-| `PATCH_PACKET` | `"8281"` | 补丁包号 |
+| `IS_RELEASE_VERSION` | 1 | 是否为正式版（1=正式版，0=补丁版） |
+| `APP_VERSION` | `"2.7.0"` | 应用版本字符串（正式版） |
+| `TIP_VERSION` | `"(CXYQK5152.CDPK270.GA32)"` | 版本提示字符串（正式版） |
+| `PATCH_PACKET` | `"8281"` | 补丁包号（仅 `IS_RELEASE_VERSION=0` 时生效；当前正式版不启用） |
 
 ### 产品信息
 
 | 宏 | 值 | 说明 |
 |----|-----|------|
 | `APP_NAME` | `"CetDevelopmentKit"` | 应用名称 |
-| `PRODUCT_NAME` | `"CetDevelopmentKit260"` | 产品 ID（= APP_NAME + 主版本号 + 次版本号 + "0"） |
+| `PRODUCT_NAME` | `"CetDevelopmentKit270"` | 产品 ID（= APP_NAME + 主版本号 + 次版本号 + "0"） |
 | `COMPANY_NAME` | `"CetXiyuan"` | 公司名称 |
 | `PRODUCT_ICON` | `"favorite.ico"` | 应用图标文件 |
 | `ORGANIZATION_DOMAIN` | `"https://www.cetxiyuan.com/"` | 公司域名 |
@@ -38,7 +38,7 @@
 
 | 宏 | 说明 |
 |----|------|
-| `FILE_VERSION` | Windows 文件版本（`2,6,0`） |
+| `FILE_VERSION` | Windows 文件版本（`2,7,0`） |
 | `FILE_VERSION_STR` | 文件版本字符串 |
 | `FILE_DESCRIPTION` | 文件描述（"CetDevelopmentKit based on Qt 5.15.2 (MinGW, 32 bit)"） |
 | `LEGAL_COPYRIGHT` | 版权信息 |
@@ -46,13 +46,13 @@
 
 ### 版本编码说明
 
-以 `RELEASE_DATE` 宏 `(CXYQK5152.CDPK260.G832)` 为例：
+以 `RELEASE_DATE` 宏 `(CXYQK5152.CDPK270.GA32)` 为例：
 
 | 段 | 含义 |
 |---|---|
 | `CXYQK5152` | CetXiyuan Qt Kernel 5.15.2（Qt 版本） |
-| `CDPK260` | CetDevelopmentKit 第 260 次构建 |
-| `G832` | G=2026年（A=2020年起字母顺延），8=8月，32−8=24 即 24 日 |
+| `CDPK270` | CetDevelopmentKit 第 270 次构建 |
+| `GA32` | G=2026年（A=2020年起字母顺延），A=10月，32−10=22 即 22 日 |
 
 ---
 
@@ -182,17 +182,17 @@ void initFeatures(QMenu *logManagerMenu,
 
 初始化所有功能插件，包括：
 - 配置日志管理菜单项
-- 加载许可证插件并设置激活时序（30 秒首次激活 + 从 10 分钟起的指数退避）
+- 加载许可证插件并设置激活流程（宿主启动 5 秒后本地检查一次；此后由插件信号驱动，插件远程轮询首轮 5~15 秒、之后每 10~15 分钟随机，拒绝为终态）
 - 加载更新检测插件并检查更新
 - 加载进度显示插件
 
 **参数**:
 - `logManagerMenu` — 日志管理菜单项
 - `licenseMenu` — 许可证菜单项
-- `productName` — 产品名称（用作激活 ID，如 `"CetDevelopmentKit260"`）
+- `productName` — 产品名称（用作激活 ID，如 `"CetDevelopmentKit270"`）
 - `versionTitle` — 版本标题（显示在标题栏）
 - `appName` — 应用名称（如 `"CetDevelopmentKit"`）
-- `appVersion` — 应用版本号（如 `"2.6.0.8281"`）
+- `appVersion` — 应用版本号（如 `"2.7.0"`）
 - `onActivated` — 激活状态回调
 
 ```cpp
@@ -435,7 +435,7 @@ typedef void (*callback_t)(void);
 
 **参数**:
 - `appName` — 应用名称（如 `"CetDevelopmentKit"`）
-- `appVersion` — 当前版本号（如 `"2.6.0.8281"`）
+- `appVersion` — 当前版本号（如 `"2.7.0"`）
 - `callback` — 可选回调函数，更新完成后调用（如 `QCoreApplication::quit`）
 - `newVersion` — 输出参数，新版本号
 

@@ -277,9 +277,9 @@ if (!loader.instance()) {
 
 ```cpp
 #define VER_MAJOR               2
-#define VER_MINOR               6
+#define VER_MINOR               7
 #define VER_MICRO               0
-#define RELEASE_DATE            "(CXYQK5152.CDPK260.G832)"
+#define RELEASE_DATE            "(CXYQK5152.CDPK270.GA32)"
 #define IS_RELEASE_VERSION      ( 1 )
 ```
 
@@ -288,13 +288,13 @@ if (!loader.instance()) {
 编辑 `CetDevelopmentKit-Setup/CetDevelopmentKit.iss`:
 
 ```iss
-#define MyAppVersion "2.6.0"
+#define MyAppVersion "2.7.0"
 ```
 
 ### 3. 更新 CHANGELOG.md
 
 ```markdown
-## [2.6.0] - 2026-08-24
+## [2.7.0] - 2026-10-22
 
 ### 新增
 - xxx
@@ -330,8 +330,8 @@ mkdir plugins
 
 ```shell
 git add CetDevelopmentKit/version.h CetDevelopmentKit-Setup/CetDevelopmentKit.iss CHANGELOG.md
-git commit -m "发布正式版 V2.6.0"
-git tag -a v2.6.0 -m "Release V2.6.0"
+git commit -m "发布正式版 V2.7.0"
+git tag -a v2.7.0 -m "Release V2.7.0"
 git push origin master --tags
 ```
 

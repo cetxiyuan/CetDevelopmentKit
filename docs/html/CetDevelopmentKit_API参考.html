@@ -296,7 +296,7 @@ body {
     <div id="doc-content">
 <h1>CetDevelopmentKit API 参考</h1>
 <h2>一、版本信息</h2>
-<p><strong>当前版本</strong>: V2.6.0.8281</p>
+<p><strong>当前版本</strong>: V2.7.0</p>
 <h3>版本号</h3>
 <table>
 <thead>
@@ -314,7 +314,7 @@ body {
 </tr>
 <tr>
 <td><code>VER_MINOR</code></td>
-<td>6</td>
+<td>7</td>
 <td>次版本号</td>
 </tr>
 <tr>
@@ -324,23 +324,23 @@ body {
 </tr>
 <tr>
 <td><code>IS_RELEASE_VERSION</code></td>
-<td>0</td>
+<td>1</td>
 <td>是否为正式版（1=正式版，0=补丁版）</td>
 </tr>
 <tr>
 <td><code>APP_VERSION</code></td>
-<td><code>"2.6.0.8281"</code></td>
-<td>应用版本字符串（补丁版）</td>
+<td><code>"2.7.0"</code></td>
+<td>应用版本字符串（正式版）</td>
 </tr>
 <tr>
 <td><code>TIP_VERSION</code></td>
-<td><code>"(CXYQK5152.CDPK260.G832) Patch-8281"</code></td>
-<td>版本提示字符串（补丁版）</td>
+<td><code>"(CXYQK5152.CDPK270.GA32)"</code></td>
+<td>版本提示字符串（正式版）</td>
 </tr>
 <tr>
 <td><code>PATCH_PACKET</code></td>
 <td><code>"8281"</code></td>
-<td>补丁包号</td>
+<td>补丁包号（仅 <code>IS_RELEASE_VERSION=0</code> 时生效；当前正式版不启用）</td>
 </tr>
 </tbody>
 </table>
@@ -361,7 +361,7 @@ body {
 </tr>
 <tr>
 <td><code>PRODUCT_NAME</code></td>
-<td><code>"CetDevelopmentKit260"</code></td>
+<td><code>"CetDevelopmentKit270"</code></td>
 <td>产品 ID（= APP_NAME + 主版本号 + 次版本号 + "0"）</td>
 </tr>
 <tr>
@@ -415,7 +415,7 @@ body {
 <tbody>
 <tr>
 <td><code>FILE_VERSION</code></td>
-<td>Windows 文件版本（<code>2,6,0</code>）</td>
+<td>Windows 文件版本（<code>2,7,0</code>）</td>
 </tr>
 <tr>
 <td><code>FILE_VERSION_STR</code></td>
@@ -436,7 +436,7 @@ body {
 </tbody>
 </table>
 <h3>版本编码说明</h3>
-<p>以 <code>RELEASE_DATE</code> 宏 <code>(CXYQK5152.CDPK260.G832)</code> 为例：</p>
+<p>以 <code>RELEASE_DATE</code> 宏 <code>(CXYQK5152.CDPK270.GA32)</code> 为例：</p>
 <table>
 <thead>
 <tr>
@@ -450,12 +450,12 @@ body {
 <td>CetXiyuan Qt Kernel 5.15.2（Qt 版本）</td>
 </tr>
 <tr>
-<td><code>CDPK260</code></td>
-<td>CetDevelopmentKit 第 260 次构建</td>
+<td><code>CDPK270</code></td>
+<td>CetDevelopmentKit 第 270 次构建</td>
 </tr>
 <tr>
-<td><code>G832</code></td>
-<td>G=2026年（A=2020年起字母顺延），8=8月，32−8=24 即 24 日</td>
+<td><code>GA32</code></td>
+<td>G=2026年（A=2020年起字母顺延），A=10月，32−10=22 即 22 日</td>
 </tr>
 </tbody>
 </table>
@@ -612,16 +612,16 @@ body {
 
 <p>初始化所有功能插件，包括：
 - 配置日志管理菜单项
-- 加载许可证插件并设置激活时序（30 秒首次激活 + 从 10 分钟起的指数退避）
+- 加载许可证插件并设置激活流程（宿主启动 5 秒后本地检查一次；此后由插件信号驱动，插件远程轮询首轮 5~15 秒、之后每 10~15 分钟随机，拒绝为终态）
 - 加载更新检测插件并检查更新
 - 加载进度显示插件</p>
 <p><strong>参数</strong>:
 - <code>logManagerMenu</code> — 日志管理菜单项
 - <code>licenseMenu</code> — 许可证菜单项
-- <code>productName</code> — 产品名称（用作激活 ID，如 <code>"CetDevelopmentKit260"</code>）
+- <code>productName</code> — 产品名称（用作激活 ID，如 <code>"CetDevelopmentKit270"</code>）
 - <code>versionTitle</code> — 版本标题（显示在标题栏）
 - <code>appName</code> — 应用名称（如 <code>"CetDevelopmentKit"</code>）
-- <code>appVersion</code> — 应用版本号（如 <code>"2.6.0.8281"</code>）
+- <code>appVersion</code> — 应用版本号（如 <code>"2.7.0"</code>）
 - <code>onActivated</code> — 激活状态回调</p>
 <div class="code-block-wrapper"><button class="code-copy-btn" onclick="copyCode(this)" title="复制代码">📋 复制</button><div class="codehilite"><pre><span></span><code><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="nf">loadPlugin</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dllName</span><span class="p">,</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">*</span><span class="n">errInfo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">);</span>
 </code></pre></div></div>
@@ -1019,7 +1019,7 @@ body {
 </table>
 <p><strong>参数</strong>:
 - <code>appName</code> — 应用名称（如 <code>"CetDevelopmentKit"</code>）
-- <code>appVersion</code> — 当前版本号（如 <code>"2.6.0.8281"</code>）
+- <code>appVersion</code> — 当前版本号（如 <code>"2.7.0"</code>）
 - <code>callback</code> — 可选回调函数，更新完成后调用（如 <code>QCoreApplication::quit</code>）
 - <code>newVersion</code> — 输出参数，新版本号</p>
 <hr />

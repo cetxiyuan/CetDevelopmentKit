@@ -624,19 +624,19 @@ Modified: 许可证激活定时器重构为可复用 QTimer
 <h3>1. 更新版本号</h3>
 <p>编辑 <code>CetDevelopmentKit/version.h</code>:</p>
 <div class="code-block-wrapper"><button class="code-copy-btn" onclick="copyCode(this)" title="复制代码">📋 复制</button><div class="codehilite"><pre><span></span><code><span class="cp">#define VER_MAJOR               2</span>
-<span class="cp">#define VER_MINOR               6</span>
+<span class="cp">#define VER_MINOR               7</span>
 <span class="cp">#define VER_MICRO               0</span>
-<span class="cp">#define RELEASE_DATE            &quot;(CXYQK5152.CDPK260.G832)&quot;</span>
+<span class="cp">#define RELEASE_DATE            &quot;(CXYQK5152.CDPK270.GA32)&quot;</span>
 <span class="cp">#define IS_RELEASE_VERSION      ( 1 )</span>
 </code></pre></div></div>
 
 <h3>2. 更新安装脚本</h3>
 <p>编辑 <code>CetDevelopmentKit-Setup/CetDevelopmentKit.iss</code>:</p>
-<div class="code-block-wrapper"><button class="code-copy-btn" onclick="copyCode(this)" title="复制代码">📋 复制</button><div class="codehilite"><pre><span></span><code>#define MyAppVersion &quot;2.6.0&quot;
+<div class="code-block-wrapper"><button class="code-copy-btn" onclick="copyCode(this)" title="复制代码">📋 复制</button><div class="codehilite"><pre><span></span><code>#define MyAppVersion &quot;2.7.0&quot;
 </code></pre></div></div>
 
 <h3>3. 更新 CHANGELOG.md</h3>
-<div class="code-block-wrapper"><button class="code-copy-btn" onclick="copyCode(this)" title="复制代码">📋 复制</button><div class="codehilite"><pre><span></span><code><span class="gu">## [2.6.0] - 2026-08-24</span>
+<div class="code-block-wrapper"><button class="code-copy-btn" onclick="copyCode(this)" title="复制代码">📋 复制</button><div class="codehilite"><pre><span></span><code><span class="gu">## [2.7.0] - 2026-10-22</span>
 
 <span class="gu">### 新增</span>
 <span class="k">-</span><span class="w"> </span>xxx
@@ -664,8 +664,8 @@ mkdir<span class="w"> </span>plugins
 <p>在 Inno Setup 中打开 <code>CetDevelopmentKit.iss</code>，点击 Build → Compile。</p>
 <h3>7. 提交并打标签</h3>
 <div class="code-block-wrapper"><button class="code-copy-btn" onclick="copyCode(this)" title="复制代码">📋 复制</button><div class="codehilite"><pre><span></span><code>git<span class="w"> </span>add<span class="w"> </span>CetDevelopmentKit/version.h<span class="w"> </span>CetDevelopmentKit-Setup/CetDevelopmentKit.iss<span class="w"> </span>CHANGELOG.md
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;发布正式版 V2.6.0&quot;</span>
-git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v2.6.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Release V2.6.0&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;发布正式版 V2.7.0&quot;</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v2.7.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Release V2.7.0&quot;</span>
 git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>master<span class="w"> </span>--tags
 </code></pre></div></div>
 
